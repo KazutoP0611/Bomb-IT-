@@ -1,0 +1,20 @@
+Worms-Like Game in Unity Project
+Created by SunnyValleyStudio  
+contact@sunnyvalleystudio.com  
+
+License: Creative Commons Zero (CC0)
+
+This project is a Worms-like game example created in Unity.  
+It is provided under the CC0 license, which means you are free to use, modify, and distribute this project without restriction.
+
+Trademark Notice:
+“Worms” is a trademark of Team17. This project is not affiliated with, endorsed by, or connected to Team17 in any way.  
+The use of the term "Worms-like" is solely descriptive, to indicate the style of gameplay this project replicates.
+
+Assets:
+- All scripts and certain art/sound assets were created by SunnyValleyStudio.  
+- Other art and sound assets used are under the CC0 license.  
+- Where applicable, a License file has been included in asset folders for reference.  
+
+Disclaimer:
+This project is distributed "as is," without warranty of any kind. SunnyValleyStudio assumes no liability for any use of this project or derivative works.

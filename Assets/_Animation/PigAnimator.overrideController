@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PigAnimator
+  m_Controller: {fileID: 9100000, guid: 8d0985349f8faef4b859ac0275658a01, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 819a4fab299cd534d91c33871d7a45b1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3eb3c0dd2721bec48b76c75bc52ecb84, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fa906a9da4e37fd4dad9d2a4392f54c8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 10a78e15ac446a1488519590f2e07028, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e4146281c6998d74abfb270014bcdcc3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f24f0deb3dacc90459e887af68ee1cfb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 636d5360b69a9064f90737759ab03d04, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a9386e2ede645394c8ec57ba79a1d48f, type: 2}
