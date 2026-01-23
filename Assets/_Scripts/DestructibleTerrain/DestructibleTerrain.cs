@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 
 // Example usage for terrain modification
-public class DestructibleTerrain : MonoBehaviour
+public class DestructableTerrain : MonoBehaviour
 {
     [SerializeField]
     private SpriteRenderer m_spriteRenderer;

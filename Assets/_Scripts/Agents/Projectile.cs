@@ -47,7 +47,7 @@ public class Projectile : MonoBehaviour
     /// <summary>
     /// Projectiles destroys the map
     /// </summary>
-    public DestructibleTerrain DestructibleTerrain { get; set; }
+    public DestructableTerrain DestructibleTerrain { get; set; }
     
     [SerializeField]
     private AudioClip m_destructionSound;

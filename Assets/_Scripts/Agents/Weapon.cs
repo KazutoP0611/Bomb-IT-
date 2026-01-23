@@ -40,7 +40,7 @@ public class Weapon : MonoBehaviour
     /// We pass this reference to each projectile that we create
     /// </summary>
     [SerializeField]
-    private DestructibleTerrain m_destructibleTerrain;
+    private DestructableTerrain m_destructibleTerrain;
     
     /// <summary>
     /// Weapon receives shooting input and controls the power indicator
@@ -69,7 +69,7 @@ public class Weapon : MonoBehaviour
     
     private void Awake()
     {
-        m_destructibleTerrain = FindAnyObjectByType<DestructibleTerrain>();
+        m_destructibleTerrain = FindAnyObjectByType<DestructableTerrain>();
         m_turnManager = FindAnyObjectByType<TurnManager>();
     }
 

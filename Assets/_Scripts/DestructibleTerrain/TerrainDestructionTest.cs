@@ -11,7 +11,7 @@ public class TerrainDestructionTest : MonoBehaviour
     private InputActionReference m_pointerInput, m_clickInput;
 
     [SerializeField]
-    private DestructibleTerrain destructibleTerrain;
+    private DestructableTerrain destructibleTerrain;
     
     private void OnEnable()
     {
