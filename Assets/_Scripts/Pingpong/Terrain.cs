@@ -11,6 +11,7 @@ public class Terrain
 
     public Texture2D Texture => m_Texture;
     public Sprite Sprite => m_Sprite;
+    public Vector2 Pivot => m_Pivot;
 
     public Terrain(Texture2D texture, Vector2 pivot, float pixelsPerUnity)
     {
@@ -85,5 +86,25 @@ public class Terrain
     public void ApplyChanges()
     {
         m_Texture.Apply();
+    }
+
+    public bool[][] GetPixelsState()
+    {
+        int width = m_Texture.width;
+        int height = m_Texture.height;
+        Color[] data = m_Texture.GetPixels();
+
+        bool[][] pixels = new bool[height][];
+        for (int i = 0; i < height; i++)
+        {
+            pixels[i] = new bool[width];
+            int row = i * width;
+            for (int j = 0; j < width; j++)
+            {
+                pixels[i][j] = data[row + j].a > 0.5f;
+            }
+        }
+
+        return pixels;
     }
 }
