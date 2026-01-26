@@ -7,34 +7,23 @@ using UnityEngine;
 // Example usage for terrain modification
 public class DestructableTerrain : MonoBehaviour
 {
-    [SerializeField]
-    private SpriteRenderer m_spriteRenderer;
-    private ModifiableTexture m_modifiableTexture;
-    [SerializeField]
-    private Grid m_tilemapGrid;
+    [Header("Components Details")]
+    [SerializeField] private TilemapColliderGenerator m_tilemapColliderGenerator;
+    [SerializeField] private ChunkManager m_chunkManager;
+    //[SerializeField] private TilemapColliderGenerator m_tilemapColliderGeneratorPrefab;
+    [SerializeField] private Grid m_tilemapGrid;
+    [SerializeField] private Vector2Int m_colliderChunkSize = new(300, 300);
+
+    [Header("Visualize Details")]
+    [SerializeField] private SpriteRenderer m_spriteRenderer;
+    [SerializeField] private SpriteRenderer m_visualization;
+    [SerializeField] private bool m_showGizmos = true;
+
     public Sprite ModifiedSprite => m_modifiableTexture.Sprite == null ? m_spriteRenderer.sprite : m_modifiableTexture.Sprite;
+    private static readonly List<Vector2Int> DEFAULT_LIST = new List<Vector2Int> { new Vector2Int(0, 0) };
 
-    private static readonly List<Vector2Int> DEFAULT_LIST
-        = new List<Vector2Int> { new Vector2Int(0, 0) };
-
-    //private TerrainQuadtree m_terrainQuadtree;
-
-    [SerializeField]
-    private SpriteRenderer m_visualization;
-    [SerializeField]
-    private bool m_showGizmos = true;
-    [SerializeField]
-    private TilemapColliderGenerator m_tilemapColliderGenerator;
-
-    [SerializeField]
-    private ChunkManager m_chunkManager;
-
-    [SerializeField]
-    private Vector2Int m_colliderChunkSize = new(300, 300);
+    private ModifiableTexture m_modifiableTexture;
     private Vector2 m_gridRelativeChunkSize;
-
-    [SerializeField]
-    private TilemapColliderGenerator m_tilemapColliderGeneratorPrefab;
 
     private void Awake()
     {
@@ -63,12 +52,11 @@ public class DestructableTerrain : MonoBehaviour
             //Each pixel will define the shape of the collider
             bool[][] pixels = m_modifiableTexture.GetPixelStates();
 
-            PrepareColliderChunks(m_tilemapColliderGeneratorPrefab,
+            PrepareColliderChunks(m_tilemapColliderGenerator,
                 chunkGridSize,
                 m_colliderChunkSize,
                 -m_modifiableTexture.Sprite.pivot,
                 pixels);
-            
         }
     }
 
@@ -78,7 +66,6 @@ public class DestructableTerrain : MonoBehaviour
         {
             if(m_chunkManager != null)
             {
-                
                 Vector3 chunkSize = new(
                     m_colliderChunkSize.x * m_tilemapGrid.cellSize.x, 
                     m_colliderChunkSize.y * m_tilemapGrid.cellSize.y, 
@@ -118,7 +105,6 @@ public class DestructableTerrain : MonoBehaviour
                 Debug.Log($"Placing Tilemap at {bottomLeftCorner}");
             }
         }
-
     }
 
     /// <summary>
@@ -198,7 +184,6 @@ public class DestructableTerrain : MonoBehaviour
         {
             item.DestroyTerrain(worldPosition, affectedPixelsAsOffset);
         }
-
     }
     
     /// <summary>
@@ -216,8 +201,8 @@ public class DestructableTerrain : MonoBehaviour
             {
                 newOffsets.Add(offset);
             }
-
         }
+
         return newOffsets;
     }
 
@@ -238,6 +223,7 @@ public class DestructableTerrain : MonoBehaviour
             Vector2Int pixelPosition = texturePosition + offset;
             m_modifiableTexture.SetPixel(texturePosition + offset, color);
         }
+
         m_modifiableTexture.ApplyPixelChange();
     }
 
@@ -265,5 +251,4 @@ public class DestructableTerrain : MonoBehaviour
 
         return offsets;
     }
-    
 }

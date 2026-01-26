@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,11 +6,11 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class TerrainDestructionTest : MonoBehaviour
 {
-    [SerializeField]
-    private InputActionReference m_pointerInput, m_clickInput;
-
-    [SerializeField]
-    private DestructableTerrain destructibleTerrain;
+    [Header("General Details")]
+    [SerializeField] private InputActionReference m_pointerInput;
+    [SerializeField] private InputActionReference m_clickInput;
+    [SerializeField] private DestructableTerrain destructibleTerrain;
+    [SerializeField] private float explosionRadius = 1.0f;
     
     private void OnEnable()
     {
@@ -26,7 +25,8 @@ public class TerrainDestructionTest : MonoBehaviour
     {
         Vector2 screenPosition = m_pointerInput.action.ReadValue<Vector2>();
         Vector2 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
-        destructibleTerrain.RemoveTerrainAt(worldPosition, 1);
+
+        destructibleTerrain.RemoveTerrainAt(worldPosition, explosionRadius);
     }
 
     private void OnDisable()

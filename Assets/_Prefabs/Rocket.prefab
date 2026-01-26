@@ -90,7 +90,7 @@ MonoBehaviour:
     maxNormalAngle: 0
   m_hitLayerMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
   m_projectileSprite: {fileID: 3856679820667996264}
   m_maxLifeTime: 5
   m_radiusAOE: 1

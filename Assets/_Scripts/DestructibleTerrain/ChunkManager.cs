@@ -20,14 +20,17 @@ public class ChunkManager : MonoBehaviour
     {
         if (m_chunkIds.ContainsKey(chunkId))
             return m_chunks[m_chunkIds[chunkId]];
+
         return null;
     }
 
     public List<TilemapColliderGenerator> GetNeighboursOf(int chunkId)
     {
         TilemapColliderGenerator mainChunk = GetChunkById(chunkId);
+
         if (mainChunk == null)
             return new();
+
         Vector2Int chunkPosition = m_chunkIds[chunkId];
         List<TilemapColliderGenerator> neighbours = new();
         for (int x = -1; x <= 1; x++)
@@ -41,6 +44,7 @@ public class ChunkManager : MonoBehaviour
                 }
             }
         }
+
         return neighbours;
     }
 
@@ -70,6 +74,7 @@ public class ChunkManager : MonoBehaviour
         {
             closestColliders.Add(colliderDistanceList[i].collider);
         }
+
         return closestColliders;
     }
 
@@ -77,12 +82,10 @@ public class ChunkManager : MonoBehaviour
     {
         if (m_chunks.Count > 0)
         {
-
             foreach (var item in m_chunks)
             {
                 Gizmos.DrawWireCube(item.Value.transform.position + halfSize, chunkSize);
             }
-
         }
     }
 }
