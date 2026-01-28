@@ -22,11 +22,6 @@ public class FieldManager : MonoBehaviour
         CreateMapDictionary();
     }
 
-    private void Start()
-    {
-        Debug.LogWarning(fieldDatas.Count);
-    }
-
     private void CreateMapDictionary()
     {
         for (int i = 0; i < listOfFieldData.Count; i++)
@@ -38,8 +33,14 @@ public class FieldManager : MonoBehaviour
         }
     }
 
-    public void SetFieldSprite(int selectedFieldType)
+    private void Start()
     {
-        fieldRenderer.sprite = fieldDatas[selectedFieldType].fieldMapSprite;
+        int selectedMapIndex = GameManager.instance.GetSelectedMap;
+        fieldRenderer.sprite = fieldDatas[selectedMapIndex].fieldMapSprite;
     }
+
+    //public void SetFieldSprite(int selectedFieldType)
+    //{
+    //    fieldRenderer.sprite = fieldDatas[selectedFieldType].fieldMapSprite;
+    //}
 }
